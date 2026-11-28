@@ -37,7 +37,7 @@ public class Tablero {
                 else{
                     gc.setFill(Color.web("A2D149"));
                 }
-                gc.fillRect(i * tamañoCasillas , j* tamañoCasillas, tamañoCasillas, tamañoCasillas);
+                gc.fillRect(i * tamañoCasillas , j * tamañoCasillas, tamañoCasillas, tamañoCasillas);
             }
         }
     }

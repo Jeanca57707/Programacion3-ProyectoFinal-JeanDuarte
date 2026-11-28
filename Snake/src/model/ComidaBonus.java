@@ -2,8 +2,14 @@ package model;
 
 public class ComidaBonus extends Comida{
 
-    public ComidaBonus(int x, int y){
+    private int tiempo;
+
+    public ComidaBonus(int x, int y, int tiempo){
         super(x, y, 3);
+        this.tiempo = tiempo;
     }
-    
+
+    public int getTiempo(){
+        return tiempo;
+    }  
 }

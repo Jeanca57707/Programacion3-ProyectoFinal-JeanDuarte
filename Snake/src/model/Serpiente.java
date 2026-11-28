@@ -2,59 +2,33 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import javafx.scene.effect.Light.Point;
 
 public class Serpiente {
 
-    private int x;
-    private int y;
-    private List<Point> serpiente = new ArrayList<>();
-    private Point cabezaSerpiente;
+    private List<Segmento> serpiente = new ArrayList<>();
     
-    public Serpiente(int x, int y, List<Point> serpiente, Point cabezaSerpiente) {
-        this.x = x;
-        this.y = y;
+    public Serpiente(List<Segmento> serpiente) {
         this.serpiente = serpiente;
-        this.cabezaSerpiente = serpiente.getFirst();
     }
 
-    public int getX() {
-        return x;
-    }
-    public void setX(int x) {
-        this.x = x;
-    }
-
-    public int getY() {
-        return y;
-    }
-
-    public void setY(int y) {
-        this.y = y;
-    }
-
-    public List<Point> getSerpiente() {
+    public List<Segmento> getSerpiente() {
         return serpiente;
     }
 
-    public void setSerpiente(List<Point> serpiente) {
+    public void setSerpiente(List<Segmento> serpiente) {
         this.serpiente = serpiente;
     }
 
-    public Point getCabezaSerpiente() {
-        return cabezaSerpiente;
+    public Segmento cabezaSerpiente() {
+        return serpiente.getFirst();
     }
 
-    public void setCabezaSerpiente(Point cabezaSerpiente) {
-        this.cabezaSerpiente = cabezaSerpiente;
+    public int cabezaGetX(){
+        return cabezaSerpiente().getCoordX();
     }
 
-    public void comer(){
-        serpiente.addLast(new Point());
+    public int cabezaGetY(){
+        return cabezaSerpiente().getCoordY();
     }
 }
-
-
-
-

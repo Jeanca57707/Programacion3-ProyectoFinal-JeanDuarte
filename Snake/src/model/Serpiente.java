@@ -2,7 +2,6 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-import javafx.scene.effect.Light.Point;
 
 public class Serpiente {
 

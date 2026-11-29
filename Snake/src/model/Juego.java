@@ -7,6 +7,7 @@ public class Juego {
 
     private int x;
     private int y;
+    private double velocidad;
     private int foodX;
     private int foodY;
     private boolean gameOver = false;
@@ -19,9 +20,9 @@ public class Juego {
     private ComidaBonus comidaBonus;
 
     public void iniciarJuego() {
-
         x = 1;
         y = 0;
+        velocidad = 5;
 
         gameOver = false;
         crecer = false;
@@ -71,8 +72,10 @@ public class Juego {
 
             if (comida != null) {
                 puntaje.sumarPuntos(comida.getPuntos());
+                velocidad++;
             } else if (comidaBonus != null) {
                 puntaje.sumarPuntos(comidaBonus.getPuntos());
+                velocidad += 0.5;
             }
             generarComida();
         }
@@ -140,5 +143,53 @@ public class Juego {
             segmentos.removeLast();
         }
         crecer = false;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public double getVelocidad() {
+        return velocidad;
+    }
+
+    public int getFoodX() {
+        return foodX;
+    }
+
+    public int getFoodY() {
+        return foodY;
+    }
+
+    public boolean isCrecer() {
+        return crecer;
+    }
+
+    public Tablero getTablero() {
+        return tablero;
+    }
+
+    public Serpiente getSerpiente() {
+        return serpiente;
+    }
+
+    public Puntaje getPuntaje() {
+        return puntaje;
+    }
+
+    public List<Segmento> getSegmentos() {
+        return segmentos;
+    }
+
+    public ComidaNormal getComida() {
+        return comida;
+    }
+
+    public ComidaBonus getComidaBonus() {
+        return comidaBonus;
     }
 }

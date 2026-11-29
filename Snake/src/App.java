@@ -13,7 +13,7 @@ public class App extends Application{
     @Override
     public void start(Stage stage) throws Exception{
         try {
-            Scene scene = new Scene(FXMLLoader.load(getClass().getResource("/view/menuInicio.fxml")));
+            Scene scene = new Scene(FXMLLoader.load(getClass().getResource("/view/juego.fxml")));
             stage.setTitle("Snake Game");
             stage.setScene(scene);
             stage.show();   

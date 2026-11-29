@@ -2,23 +2,58 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.random.*;
 
 public class Juego {
 
     private int x;
     private int y;
+    private int foodX;
+    private int foodY;
     private boolean gameOver = false;
-    private Tablero tablero = new Tablero(40, 20, 15);
-    private Serpiente serpiente = new Serpiente(null);
+    private boolean crecer = false;
+    private Tablero tablero = new Tablero();
+    private Serpiente serpiente = new Serpiente(new ArrayList<>());
+    private Puntaje puntaje = new Puntaje();
     private List<Segmento> segmentos = serpiente.getSerpiente();
+    private ComidaNormal comida;
+    private ComidaBonus comidaBonus;
 
     public void iniciarJuego() {
 
+        x = 1;
+        y = 0;
+
+        gameOver = false;
+        crecer = false;
+
+        generarSerpiente();
+        generarComida();
     }
 
     public void generarComida() {
 
+        comida = null;
+        comidaBonus = null;
+
+        int num = (int) (Math.random() * 10) + 1;
+
+        start: while (true) {
+            foodX = (int) (Math.random() * tablero.getAncho());
+            foodY = (int) (Math.random() * tablero.getAlto());
+
+            for (Segmento sg : segmentos) {
+                if (sg.getCoordX() == foodX && sg.getCoordY() == foodY) {
+                    continue start;
+                }
+            }
+            if (num == 10) {
+                comidaBonus = new ComidaBonus(foodX, foodY, 5);
+                break;
+            } else {
+                comida = new ComidaNormal(foodX, foodY);
+                break;
+            }
+        }
     }
 
     public void generarSerpiente() {
@@ -31,18 +66,33 @@ public class Juego {
 
     public void comerComida() {
 
+        if (serpiente.cabezaGetX() == foodX && serpiente.cabezaGetY() == foodY) {
+            crecer = true;
+
+            if (comida != null) {
+                puntaje.sumarPuntos(comida.getPuntos());
+            } else if (comidaBonus != null) {
+                puntaje.sumarPuntos(comidaBonus.getPuntos());
+            }
+            generarComida();
+        }
     }
 
     public void verificarPartida() {
 
         for (int i = 1; i < segmentos.size(); i++) {
-            if (serpiente.cabezaSerpiente().getCoordX() == segmentos.get(i).getCoordX()
-                    && serpiente.cabezaSerpiente().getCoordY() == segmentos.get(i).getCoordY()) {
+            if (serpiente.cabezaGetX() == segmentos.get(i).getCoordX()
+                    && serpiente.cabezaGetY() == segmentos.get(i).getCoordY()) {
                 gameOver = true;
                 break;
             }
         }
 
+        if (serpiente.cabezaGetX() >= tablero.getAncho() || serpiente.cabezaGetX() < 0
+                || serpiente.cabezaGetY() >= tablero.getAlto() || serpiente.cabezaGetY() < 0) {
+
+            gameOver = true;
+        }
     }
 
     public boolean isGameOver() {
@@ -50,22 +100,45 @@ public class Juego {
     }
 
     public void moverDerecha() {
-        x = 1;
-        y = 0;
+        if (x != -1) {
+            x = 1;
+            y = 0;
+        }
     }
 
     public void moverIzquierda() {
-        x = -1;
-        y = 0;
+        if (x != 1) {
+            x = -1;
+            y = 0;
+        }
     }
 
     public void moverArriba() {
-        y = -1;
-        x = 0;
+        if (y != 1) {
+            x = 0;
+            y = -1;
+        }
     }
 
     public void moverAbajo() {
-        y = 1;
-        x = 0;
+        if (y != -1) {
+            x = 0;
+            y = 1;
+        }
+    }
+
+    public void moverSerpiente() {
+
+        int nuevaX = serpiente.cabezaGetX() + x;
+        int nuevaY = serpiente.cabezaGetY() + y;
+
+        segmentos.addFirst(new Segmento(nuevaX, nuevaY));
+
+        comerComida();
+
+        if (!crecer) {
+            segmentos.removeLast();
+        }
+        crecer = false;
     }
 }

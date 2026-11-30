@@ -29,6 +29,8 @@ public class JuegoController {
 
     private Juego juego = new Juego();
 
+    private boolean pausar = false;
+
     @FXML
     private void initialize() {
         gc = canva.getGraphicsContext2D();
@@ -96,6 +98,10 @@ public class JuegoController {
 
             @Override
             public void handle(long ahora) {
+                if (pausar) {
+                    movimiento = ahora;
+                    return;
+                }
                 if (ahora - movimiento >= 150_000_000) {
 
                     juego.moverSerpiente();
@@ -131,6 +137,8 @@ public class JuegoController {
                 juego.moverDerecha();
             } else if (event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT) {
                 juego.moverIzquierda();
+            } else if (event.getCode() == KeyCode.SPACE) {
+                pausar = !pausar;
             }
         });
         Platform.runLater(() -> canva.requestFocus());

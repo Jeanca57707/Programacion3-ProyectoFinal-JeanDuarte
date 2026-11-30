@@ -12,6 +12,7 @@ public class Juego {
     private int foodY;
     private boolean gameOver = false;
     private boolean crecer = false;
+    private boolean pausar = false;
     private Tablero tablero = new Tablero();
     private Serpiente serpiente = new Serpiente(new ArrayList<>());
     private Puntaje puntaje = new Puntaje();

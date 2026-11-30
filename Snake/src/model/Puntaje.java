@@ -12,11 +12,10 @@ public class Puntaje {
         return puntos;
     }
 
-    public void sumarPuntos(int cantidadNueva){
-        puntos += cantidadNueva;     
-    }
-
+    public void setPuntos(int puntos) {
+        this.puntos = puntos;
+    }   
     public void reiniciarPuntaje(){
         puntos = 0;
-    }   
+    }
 }

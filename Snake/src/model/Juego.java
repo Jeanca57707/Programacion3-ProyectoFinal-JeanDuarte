@@ -71,10 +71,10 @@ public class Juego {
             crecer = true;
 
             if (comida != null) {
-                puntaje.sumarPuntos(comida.getPuntos());
+                puntaje.setPuntos(comida.getPuntos() + puntaje.getPuntos());
                 velocidad++;
             } else if (comidaBonus != null) {
-                puntaje.sumarPuntos(comidaBonus.getPuntos());
+                puntaje.setPuntos(comidaBonus.getPuntos() + puntaje.getPuntos());
                 velocidad += 0.5;
             }
             generarComida();
@@ -177,8 +177,8 @@ public class Juego {
         return serpiente;
     }
 
-    public Puntaje getPuntaje() {
-        return puntaje;
+    public int getPuntaje() {
+        return puntaje.getPuntos();
     }
 
     public List<Segmento> getSegmentos() {

@@ -3,6 +3,7 @@ package controller;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -12,8 +13,8 @@ import model.*;
 
 public class JuegoController {
 
-    // @FXML
-    // private Label puntuacion;
+    @FXML
+    private Label puntuacion;
 
     @FXML
     private Canvas canva;
@@ -22,12 +23,16 @@ public class JuegoController {
 
     private AnimationTimer animator;
 
+    private Image imagenComida;
+
+    private Image imagenComidaBonus;
+
     private Juego juego = new Juego();
 
     @FXML
     private void initialize() {
         gc = canva.getGraphicsContext2D();
-       
+
         juego.iniciarJuego();
 
         movimientos();
@@ -42,9 +47,9 @@ public class JuegoController {
             for (int j = 0; j < juego.getTablero().getAlto(); j++) {
 
                 if ((i + j) % 2 == 0) {
-                    gc.setFill(Color.GREEN);
+                    gc.setFill(Color.web("AAD751"));
                 } else {
-                    gc.setFill(Color.GREENYELLOW);
+                    gc.setFill(Color.web("A2D149"));
                 }
 
                 gc.fillRect(i * juego.getTablero().getTamanioCasilla(), j * juego.getTablero().getTamanioCasilla(),
@@ -55,13 +60,17 @@ public class JuegoController {
 
     private void dibujarSerpiente() {
 
-        gc.setFill(Color.DARKBLUE);
+        int tamanio = juego.getTablero().getTamanioCasilla();
 
-        for (Segmento sg : juego.getSerpiente().getSerpiente()) {
-            gc.fillRect(sg.getCoordX() * juego.getTablero().getTamanioCasilla(),
-                    sg.getCoordY() * juego.getTablero().getTamanioCasilla(),
-                    juego.getTablero().getTamanioCasilla(),
-                    juego.getTablero().getTamanioCasilla());
+        gc.setFill(Color.web("4674E9"));
+
+        gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio, juego.getSerpiente().cabezaGetY() * tamanio,
+                tamanio, tamanio, 35, 35);
+
+        for (int i = 1; i < juego.getSegmentos().size(); i++) {
+            gc.fillRect(juego.getSegmentos().get(i).getCoordX() * tamanio,
+                    juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
+
         }
     }
 
@@ -70,32 +79,24 @@ public class JuegoController {
         int tamanio = juego.getTablero().getTamanioCasilla();
 
         if (juego.getComida() != null) {
-            gc.setFill(Color.RED);
-
-            gc.fillOval(
-                    juego.getComida().getFoodX() * tamanio,
-                    juego.getComida().getFoodY() * tamanio,
-                    tamanio,
-                    tamanio);
+            imagenComida = new Image(getClass().getResource("/apple.png").toExternalForm());
+            gc.drawImage(imagenComida, juego.getComida().getFoodX() * tamanio,
+                    juego.getComida().getFoodY() * tamanio, tamanio, tamanio);
 
         } else if (juego.getComidaBonus() != null) {
-            gc.setFill(Color.GOLD);
-
-            gc.fillOval(
-                    juego.getComidaBonus().getFoodX() * tamanio,
-                    juego.getComidaBonus().getFoodY() * tamanio,
-                    tamanio,
-                    tamanio);
+            imagenComidaBonus = new Image(getClass().getResource("/pineapple.png").toExternalForm());
+            gc.drawImage(imagenComidaBonus, juego.getComidaBonus().getFoodX() * tamanio,
+                    juego.getComidaBonus().getFoodY() * tamanio, tamanio, tamanio);
         }
     }
 
-    private void iniciar(){
+    private void iniciar() {
         animator = new AnimationTimer() {
             private long movimiento = 0;
 
             @Override
-            public void handle(long ahora){
-                if(ahora - movimiento >= 150_000_000){
+            public void handle(long ahora) {
+                if (ahora - movimiento >= 150_000_000) {
 
                     juego.moverSerpiente();
 
@@ -103,41 +104,39 @@ public class JuegoController {
 
                     dibujarJuego();
 
+                    puntuacion.setText("Puntuación: " + juego.getPuntaje());
+
                     movimiento = ahora;
 
-                    if(juego.isGameOver()){
+                    if (juego.isGameOver()) {
                         animator.stop();
                     }
-
                 }
             }
         };
         animator.start();
     }
 
-    private void movimientos(){
+    private void movimientos() {
 
         canva.setFocusTraversable(true);
 
-        canva.setOnKeyPressed(event ->{
+        canva.setOnKeyPressed(event -> {
 
-            if(event.getCode() == KeyCode.W || event.getCode() == KeyCode.UP){
+            if (event.getCode() == KeyCode.W || event.getCode() == KeyCode.UP) {
                 juego.moverArriba();
-            }
-            else if(event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN){
+            } else if (event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN) {
                 juego.moverAbajo();
-            }
-            else if(event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){
+            } else if (event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT) {
                 juego.moverDerecha();
-            }
-            else if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){
+            } else if (event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT) {
                 juego.moverIzquierda();
             }
         });
         Platform.runLater(() -> canva.requestFocus());
     }
 
-    private void dibujarJuego(){
+    private void dibujarJuego() {
         dibujarCasillas();
         dibujarSerpiente();
         dibujarComida();

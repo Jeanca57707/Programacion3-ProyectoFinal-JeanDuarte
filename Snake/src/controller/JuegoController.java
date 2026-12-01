@@ -17,15 +17,20 @@ public class JuegoController {
     private Label puntuacion;
 
     @FXML
+    private Label enPausalbl;
+
+    @FXML
     private Canvas canva;
 
     private GraphicsContext gc;
 
     private AnimationTimer animator;
 
-    private Image imagenComida;
+    private Image imagenComida = new Image(getClass().getResource("/apple.png").toExternalForm());
 
-    private Image imagenComidaBonus;
+    private Image imagenComidaBonus = new Image(getClass().getResource("/pineapple.png").toExternalForm());
+
+    private Image imagenComidaMegaBonus = new Image(getClass().getResource("/grapes.png").toExternalForm());
 
     private Juego juego = new Juego();
 
@@ -49,9 +54,9 @@ public class JuegoController {
             for (int j = 0; j < juego.getTablero().getAlto(); j++) {
 
                 if ((i + j) % 2 == 0) {
-                    gc.setFill(Color.web("AAD751"));
+                    gc.setFill(Color.web("75AAD7"));
                 } else {
-                    gc.setFill(Color.web("A2D149"));
+                    gc.setFill(Color.web("49A2D1"));
                 }
 
                 gc.fillRect(i * juego.getTablero().getTamanioCasilla(), j * juego.getTablero().getTamanioCasilla(),
@@ -64,10 +69,10 @@ public class JuegoController {
 
         int tamanio = juego.getTablero().getTamanioCasilla();
 
-        gc.setFill(Color.web("4674E9"));
+        gc.setFill(Color.web("74E946"));
 
-        gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio, juego.getSerpiente().cabezaGetY() * tamanio,
-                tamanio, tamanio, 35, 35);
+        gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio, juego.getSerpiente().cabezaGetY() * tamanio - 1,
+                tamanio - 1, tamanio, 35, 35);
 
         for (int i = 1; i < juego.getSegmentos().size(); i++) {
             gc.fillRect(juego.getSegmentos().get(i).getCoordX() * tamanio,
@@ -81,14 +86,17 @@ public class JuegoController {
         int tamanio = juego.getTablero().getTamanioCasilla();
 
         if (juego.getComida() != null) {
-            imagenComida = new Image(getClass().getResource("/apple.png").toExternalForm());
             gc.drawImage(imagenComida, juego.getComida().getFoodX() * tamanio,
                     juego.getComida().getFoodY() * tamanio, tamanio, tamanio);
 
         } else if (juego.getComidaBonus() != null) {
-            imagenComidaBonus = new Image(getClass().getResource("/pineapple.png").toExternalForm());
             gc.drawImage(imagenComidaBonus, juego.getComidaBonus().getFoodX() * tamanio,
                     juego.getComidaBonus().getFoodY() * tamanio, tamanio, tamanio);
+
+        } else if (juego.getComidaMegaBonus() != null) {
+            gc.drawImage(imagenComidaMegaBonus, juego.getComidaMegaBonus().getFoodX() * tamanio,
+                    juego.getComidaMegaBonus().getFoodY() * tamanio, tamanio, tamanio);
+
         }
     }
 
@@ -100,9 +108,10 @@ public class JuegoController {
             public void handle(long ahora) {
                 if (pausar) {
                     movimiento = ahora;
+                    enPausalbl.setText("En pausa");
                     return;
                 }
-                if (ahora - movimiento >= 150_000_000) {
+                if (ahora - movimiento >= velocidad()) {
 
                     juego.moverSerpiente();
 
@@ -111,6 +120,7 @@ public class JuegoController {
                     dibujarJuego();
 
                     puntuacion.setText("Puntuación: " + juego.getPuntaje());
+                    enPausalbl.setText("");
 
                     movimiento = ahora;
 
@@ -139,6 +149,11 @@ public class JuegoController {
                 juego.moverIzquierda();
             } else if (event.getCode() == KeyCode.SPACE) {
                 pausar = !pausar;
+
+                if (juego.isGameOver()) {
+                    initialize();
+                    pausar = false;
+                }
             }
         });
         Platform.runLater(() -> canva.requestFocus());
@@ -150,4 +165,19 @@ public class JuegoController {
         dibujarComida();
     }
 
+    private long velocidad(){
+
+        long velocidad;
+
+        if(MenuInicioController.getDificultad().equals("Facil")){
+            velocidad = 250_000_000;    
+        }
+        else if(MenuInicioController.getDificultad().equals("Normal")){
+            velocidad = 150_000_000; 
+        }
+        else{
+            velocidad = 100_000_000;
+        }
+        return velocidad;
+    }
 }

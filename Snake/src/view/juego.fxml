@@ -17,5 +17,13 @@
             <Font name="MartianMono NFP Bold" size="13.0" />
          </font>
       </Label>
+      <Label fx:id="enPausalbl" text="Label" StackPane.alignment="TOP_RIGHT">
+         <StackPane.margin>
+            <Insets right="120.0" top="5.0" />
+         </StackPane.margin>
+         <font>
+            <Font name="MartianMono NF Bold" size="13.0" />
+         </font>
+      </Label>
    </children>
 </StackPane>

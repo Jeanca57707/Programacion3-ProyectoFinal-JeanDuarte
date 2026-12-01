@@ -4,8 +4,8 @@ public class ComidaBonus extends Comida{
 
     private int tiempo;
 
-    public ComidaBonus(int x, int y, int tiempo){
-        super(x, y, 3);
+    public ComidaBonus(int x, int y, int tiempo, int puntos){
+        super(x, y, puntos);
         this.tiempo = tiempo;
     }
 

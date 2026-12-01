@@ -9,8 +9,9 @@ public class Juego {
     private int y;
     private int foodX;
     private int foodY;
-    private boolean gameOver = false;
-    private boolean crecer = false;
+    private boolean gameOver;
+    private boolean crecer;
+    private boolean pausar;
     private Tablero tablero = new Tablero();
     private Serpiente serpiente = new Serpiente(new ArrayList<>());
     private Puntaje puntaje = new Puntaje();
@@ -26,6 +27,7 @@ public class Juego {
 
         gameOver = false;
         crecer = false;
+        pausar = false;
 
         generarSerpiente();
         generarComida();
@@ -197,4 +199,12 @@ public class Juego {
     public ComidaMegaBonus getComidaMegaBonus() {
         return comidaMegaBonus;
     }
+
+    public boolean isPausar() {
+        return pausar;
+    }
+
+    public void setPausar(boolean pausar) {
+        this.pausar = pausar;
+    }  
 }

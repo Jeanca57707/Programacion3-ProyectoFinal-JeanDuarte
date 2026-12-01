@@ -32,9 +32,7 @@ public class JuegoController {
 
     private Image imagenComidaMegaBonus = new Image(getClass().getResource("/grapes.png").toExternalForm());
 
-    private Juego juego = new Juego();
-
-    private boolean pausar = false;
+    private static Juego juego = new Juego();
 
     @FXML
     private void initialize() {
@@ -69,7 +67,7 @@ public class JuegoController {
 
         int tamanio = juego.getTablero().getTamanioCasilla();
 
-        gc.setFill(Color.web("74E946"));
+        gc.setFill(Color.web(colorSerpiente()));
 
         gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio, juego.getSerpiente().cabezaGetY() * tamanio - 1,
                 tamanio - 1, tamanio, 35, 35);
@@ -106,7 +104,7 @@ public class JuegoController {
 
             @Override
             public void handle(long ahora) {
-                if (pausar) {
+                if (juego.isPausar()) {
                     movimiento = ahora;
                     enPausalbl.setText("En pausa");
                     return;
@@ -126,6 +124,8 @@ public class JuegoController {
 
                     if (juego.isGameOver()) {
                         animator.stop();
+                        canva.getScene().getWindow().hide();
+                        Ventana.abrir("gameOver", "Game Over", canva.getScene().getWindow());
                     }
                 }
             }
@@ -148,12 +148,7 @@ public class JuegoController {
             } else if (event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT) {
                 juego.moverIzquierda();
             } else if (event.getCode() == KeyCode.SPACE) {
-                pausar = !pausar;
-
-                if (juego.isGameOver()) {
-                    initialize();
-                    pausar = false;
-                }
+                juego.setPausar(!juego.isPausar());
             }
         });
         Platform.runLater(() -> canva.requestFocus());
@@ -179,5 +174,31 @@ public class JuegoController {
             velocidad = 100_000_000;
         }
         return velocidad;
+    }
+
+    private String colorSerpiente(){
+
+        String color = null;
+
+        if(MenuInicioController.getColorSkin().equals("Verde")){
+            color = "74E946";
+        }
+        if(MenuInicioController.getColorSkin().equals("Rojo")){
+            color = "F04444";
+        }
+        if(MenuInicioController.getColorSkin().equals("Amarillo")){
+            color = "F5E642";
+        }
+        if(MenuInicioController.getColorSkin().equals("Naranja")){
+            color = "FF982E";
+        }
+        if(MenuInicioController.getColorSkin().equals("Morado")){
+            color = "A855F7";
+        }
+        return color;
+    }
+
+    public static Juego getJuego(){
+        return juego;
     }
 }

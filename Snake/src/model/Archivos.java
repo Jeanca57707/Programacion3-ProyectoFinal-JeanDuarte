@@ -20,15 +20,11 @@ public class Archivos {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO))) {
 
-            bw.write(String.format("%-12s%-9s%-13s%-9s%-12s", "Fecha", "Hora", "Nombre", "Puntos", "Dificultad"));
+            bw.write("Fecha\tHora\tNombre\tPuntos\tDificultad");
             bw.newLine();
-            bw.write("-----------------------------------------------------------");
-            bw.newLine();
-
+            
             for (String s : listaTemporal) {
-                String[] partes = s.split("\t");
-                bw.write(String.format("%-12s%-9s%-13s%-9s%-12s", partes[0], partes[1], partes[2], partes[3],
-                        partes[4]));
+                bw.write(s);
                 bw.newLine();
             }
 
@@ -46,8 +42,6 @@ public class Archivos {
             Datos.puntajes().clear();
 
             try (BufferedReader br = new BufferedReader(new FileReader(puntajes))) {
-
-                br.readLine();
                 br.readLine();
                 String linea;
 

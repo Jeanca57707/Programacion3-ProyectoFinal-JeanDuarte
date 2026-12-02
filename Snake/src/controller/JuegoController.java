@@ -96,7 +96,7 @@ public class JuegoController {
                         juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
             }
         }
-    }
+    } 
 
     private void dibujarComida() {
 

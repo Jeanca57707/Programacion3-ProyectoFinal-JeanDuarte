@@ -64,18 +64,37 @@ public class JuegoController {
     }
 
     private void dibujarSerpiente() {
-
         int tamanio = juego.getTablero().getTamanioCasilla();
 
-        gc.setFill(Color.web(colorSerpiente()));
+        if (MenuInicioController.getColorSkin().equals("Blanco y negro")) {
 
-        gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio, juego.getSerpiente().cabezaGetY() * tamanio - 1,
-                tamanio - 1, tamanio, 35, 35);
+            gc.setFill(Color.web("F5F5F5"));
+            gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio,
+                    juego.getSerpiente().cabezaGetY() * tamanio - 1,
+                    tamanio - 1, tamanio, 35, 35);
 
-        for (int i = 1; i < juego.getSegmentos().size(); i++) {
-            gc.fillRect(juego.getSegmentos().get(i).getCoordX() * tamanio,
-                    juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
+            for (int i = 1; i < juego.getSegmentos().size(); i++) {
+                if (i % 2 == 0) {
+                    gc.setFill(Color.web("F5F5F5"));
+                    gc.fillRect(juego.getSegmentos().get(i).getCoordX() * tamanio,
+                            juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
+                } else {
+                    gc.setFill(Color.web("242424"));
+                    gc.fillRect(juego.getSegmentos().get(i).getCoordX() * tamanio,
+                            juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
+                }
+            }
+        } else {
+            gc.setFill(Color.web(colorSerpiente()));
 
+            gc.fillRoundRect(juego.getSerpiente().cabezaGetX() * tamanio,
+                    juego.getSerpiente().cabezaGetY() * tamanio - 1,
+                    tamanio - 1, tamanio, 35, 35);
+
+            for (int i = 1; i < juego.getSegmentos().size(); i++) {
+                gc.fillRect(juego.getSegmentos().get(i).getCoordX() * tamanio,
+                        juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
+            }
         }
     }
 
@@ -160,45 +179,49 @@ public class JuegoController {
         dibujarComida();
     }
 
-    private long velocidad(){
+    private long velocidad() {
 
         long velocidad;
 
-        if(MenuInicioController.getDificultad().equals("Facil")){
-            velocidad = 250_000_000;    
-        }
-        else if(MenuInicioController.getDificultad().equals("Normal")){
-            velocidad = 150_000_000; 
-        }
-        else{
+        if (MenuInicioController.getDificultad().equals("Facil")) {
+            velocidad = 250_000_000;
+        } else if (MenuInicioController.getDificultad().equals("Normal")) {
+            velocidad = 150_000_000;
+        } else {
             velocidad = 100_000_000;
         }
         return velocidad;
     }
 
-    private String colorSerpiente(){
+    private String colorSerpiente() {
 
         String color = null;
 
-        if(MenuInicioController.getColorSkin().equals("Verde")){
+        if (MenuInicioController.getColorSkin().equals("Verde")) {
             color = "74E946";
         }
-        if(MenuInicioController.getColorSkin().equals("Rojo")){
+        if (MenuInicioController.getColorSkin().equals("Rojo")) {
             color = "F04444";
         }
-        if(MenuInicioController.getColorSkin().equals("Amarillo")){
+        if (MenuInicioController.getColorSkin().equals("Amarillo")) {
             color = "F5E642";
         }
-        if(MenuInicioController.getColorSkin().equals("Naranja")){
+        if (MenuInicioController.getColorSkin().equals("Naranja")) {
             color = "FF982E";
         }
-        if(MenuInicioController.getColorSkin().equals("Morado")){
+        if (MenuInicioController.getColorSkin().equals("Morado")) {
             color = "A855F7";
+        }
+        if (MenuInicioController.getColorSkin().equals("Blanco")) {
+            color = "F5F5F5";
+        }
+        if (MenuInicioController.getColorSkin().equals("Negro")) {
+            color = "242424";
         }
         return color;
     }
 
-    public static Juego getJuego(){
+    public static Juego getJuego() {
         return juego;
     }
 }

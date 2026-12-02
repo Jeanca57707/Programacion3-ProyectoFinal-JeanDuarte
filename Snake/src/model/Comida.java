@@ -2,9 +2,9 @@ package model;
 
 public abstract class Comida {
     
-    public int foodX;
-    public int foodY;
-    public int puntos;
+    private int foodX;
+    private int foodY;
+    private int puntos;
 
     public Comida(int foodX, int foodY, int puntos) {
         this.foodX = foodX;

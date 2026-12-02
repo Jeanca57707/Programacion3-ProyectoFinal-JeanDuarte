@@ -26,7 +26,6 @@
          </font>
       </Label>
       <Button fx:id="btnReiniciar" mnemonicParsing="false" onAction="#reiniciar" prefHeight="35.0" prefWidth="75.0" text="Reiniciar" />
-      <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardar" prefHeight="35.0" prefWidth="75.0" text="Guardar" />
       <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#menuInicio" prefHeight="35.0" prefWidth="75.0" text="Menú" />
    </children>
 </VBox>

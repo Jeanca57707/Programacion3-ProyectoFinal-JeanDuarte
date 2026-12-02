@@ -1,0 +1,5 @@
+Fecha       Hora     Nombre       Puntos   Dificultad  
+-----------------------------------------------------------
+2026-12-02  02:20    Jeanca       46       Normal      
+2026-12-02  12:11    Jeanca       18       Facil       
+2026-12-02  12:13    Ambar        4        Dificil     

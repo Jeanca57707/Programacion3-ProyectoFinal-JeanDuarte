@@ -2,8 +2,8 @@ package model;
 
 public class Segmento {
 
-    int coordX;
-    int coordY;
+    private int coordX;
+    private int coordY;
 
     public Segmento(int coordX, int coordY) {
         this.coordX = coordX;

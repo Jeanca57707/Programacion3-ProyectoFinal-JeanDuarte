@@ -9,13 +9,18 @@ public class Juego {
     private int y;
     private int foodX;
     private int foodY;
+    private int ObsX;
+    private int ObsY;
+    private int frutasComidas;
     private boolean gameOver;
     private boolean crecer;
     private boolean pausar;
+    private boolean crearObstaculos;
     private Tablero tablero = new Tablero();
     private Serpiente serpiente = new Serpiente(new ArrayList<>());
     private Puntaje puntaje = new Puntaje();
     private List<Segmento> segmentos = serpiente.getSerpiente();
+    private List<Segmento> obstaculos = new ArrayList<>();
     private ComidaNormal comida;
     private ComidaBonus comidaBonus;
     private ComidaMegaBonus comidaMegaBonus;
@@ -23,11 +28,14 @@ public class Juego {
     public void iniciarJuego() {
         x = 1;
         y = 0;
+        frutasComidas = 0;
         puntaje.reiniciarPuntaje();
+        obstaculos.clear();
 
         gameOver = false;
         crecer = false;
         pausar = false;
+        crearObstaculos = false;
 
         generarSerpiente();
         generarComida();
@@ -47,6 +55,11 @@ public class Juego {
             foodY = (int) (Math.random() * tablero.getAlto());
 
             for (Segmento sg : segmentos) {
+                if (sg.getCoordX() == foodX && sg.getCoordY() == foodY) {
+                    continue start;
+                }
+            }
+             for (Segmento sg : obstaculos) {
                 if (sg.getCoordX() == foodX && sg.getCoordY() == foodY) {
                     continue start;
                 }
@@ -74,6 +87,29 @@ public class Juego {
         segmentos.add(new Segmento(8, 10));
     }
 
+    public void generarObstaculos() {
+        start: while (true) {
+            ObsX = (int) (Math.random() * tablero.getAncho());
+            ObsY = (int) (Math.random() * tablero.getAlto());
+
+            for (Segmento sg : segmentos) {
+                if (sg.getCoordX() == ObsX && sg.getCoordY() == ObsY) {
+                    continue start;
+                }
+            }
+            for (Segmento sg : obstaculos) {
+                if (sg.getCoordX() == ObsX && sg.getCoordY() == ObsY) {
+                    continue start;
+                }
+            }
+            if (ObsX == foodX && ObsY == foodY) {
+                continue start;
+            }
+            obstaculos.add(new Segmento(ObsX, ObsY));
+            break;
+        }
+    }
+
     public void comerComida() {
 
         if (serpiente.cabezaGetX() == foodX && serpiente.cabezaGetY() == foodY) {
@@ -81,12 +117,24 @@ public class Juego {
 
             if (comida != null) {
                 puntaje.setPuntos(comida.getPuntos() + puntaje.getPuntos());
-               
+                frutasComidas++;
+                if(isCrearObstaculos() && frutasComidas % 2 == 0){
+                    generarObstaculos();
+                }
+
             } else if (comidaBonus != null) {
                 puntaje.setPuntos(comidaBonus.getPuntos() + puntaje.getPuntos());
-                
-            } else if(comidaMegaBonus != null){
+                frutasComidas++;
+                if(isCrearObstaculos() && frutasComidas % 2 == 0){
+                    generarObstaculos();
+                }
+
+            } else if (comidaMegaBonus != null) {
                 puntaje.setPuntos(comidaMegaBonus.getPuntos() + puntaje.getPuntos());
+                frutasComidas++;
+                if(isCrearObstaculos() && frutasComidas % 2 == 0){
+                    generarObstaculos();
+                }
             }
             generarComida();
         }
@@ -101,7 +149,12 @@ public class Juego {
                 break;
             }
         }
-
+        for (Segmento obs : obstaculos) {
+            if (serpiente.cabezaGetX() == obs.getCoordX() && serpiente.cabezaGetY() == obs.getCoordY()) {
+                gameOver = true;
+                break;
+            }
+        }
         if (serpiente.cabezaGetX() >= tablero.getAncho() || serpiente.cabezaGetX() < 0
                 || serpiente.cabezaGetY() >= tablero.getAlto() || serpiente.cabezaGetY() < 0) {
 
@@ -171,7 +224,11 @@ public class Juego {
     public int getFoodY() {
         return foodY;
     }
-    
+
+    public int getFrutasComidas() {
+        return frutasComidas;
+    }
+
     public Tablero getTablero() {
         return tablero;
     }
@@ -206,5 +263,18 @@ public class Juego {
 
     public void setPausar(boolean pausar) {
         this.pausar = pausar;
-    }  
+    }
+
+    public boolean isCrearObstaculos() {
+        return crearObstaculos;
+    }
+
+    public void setCrearObstaculos(boolean crearObstaculos) {
+        this.crearObstaculos = crearObstaculos;
+    }
+
+    public List<Segmento> getObstaculos() {
+        return obstaculos;
+    }
+
 }

@@ -2,8 +2,10 @@ package controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import model.Archivos;
@@ -23,6 +25,8 @@ public class MenuInicioController {
 
     @FXML private TextField txtNombre;
 
+    @FXML private CheckBox cbObstaculos;
+
     private Image serpienteIMG = new Image(getClass().getResource("/Serpiente.png").toExternalForm());
 
     private static String dificultad = null;
@@ -30,6 +34,8 @@ public class MenuInicioController {
     private static String colorSkin = null;
 
     private static String nombre = null;
+
+    private static boolean crearObs = false;
 
     @FXML private void initialize(){
 
@@ -62,6 +68,9 @@ public class MenuInicioController {
             colorSerpiente.getSelectionModel().selectFirst();
             colorSkin = colorSerpiente.getSelectionModel().getSelectedItem();
         }
+        if(cbObstaculos.isSelected()){
+            crearObs = true;
+        }
         btnJugar.getScene().getWindow().hide();
         Ventana.abrir("juego", "Snake Game", btnJugar.getScene().getWindow());
     }
@@ -76,4 +85,10 @@ public class MenuInicioController {
     public static String nombreJugador(){
         return nombre;
     } 
+    public static boolean isCrearObs(){
+        return crearObs;
+    }
+    public static void setCrearObs(boolean crearObs) {
+        MenuInicioController.crearObs = crearObs;
+    }
 }

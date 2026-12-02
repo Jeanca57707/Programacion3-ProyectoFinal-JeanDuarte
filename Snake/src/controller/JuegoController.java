@@ -4,6 +4,7 @@ import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -22,6 +23,11 @@ public class JuegoController {
     @FXML
     private Canvas canva;
 
+    @FXML
+    private ImageView imagen;
+
+    private Image frutas = new Image(getClass().getResource("/Frutas.png").toExternalForm());
+
     private GraphicsContext gc;
 
     private AnimationTimer animator;
@@ -37,6 +43,8 @@ public class JuegoController {
     @FXML
     private void initialize() {
         gc = canva.getGraphicsContext2D();
+
+        imagen.setImage(frutas);
 
         juego.iniciarJuego();
 
@@ -96,7 +104,18 @@ public class JuegoController {
                         juego.getSegmentos().get(i).getCoordY() * tamanio, tamanio - 1, tamanio - 1);
             }
         }
-    } 
+    }
+
+    private void dibujarObstaculos() {
+        int tamanio = juego.getTablero().getTamanioCasilla();
+
+        gc.setFill(Color.web("B8793E"));
+
+        for (Segmento sg : juego.getObstaculos()) {
+            gc.fillRect(sg.getCoordX() * tamanio,
+                    sg.getCoordY() * tamanio, tamanio - 1, tamanio - 1);
+        }
+    }
 
     private void dibujarComida() {
 
@@ -128,6 +147,9 @@ public class JuegoController {
                     enPausalbl.setText("En pausa");
                     return;
                 }
+                if (MenuInicioController.isCrearObs()) {
+                    juego.setCrearObstaculos(true);
+                }
                 if (ahora - movimiento >= velocidad()) {
 
                     juego.moverSerpiente();
@@ -136,7 +158,7 @@ public class JuegoController {
 
                     dibujarJuego();
 
-                    puntuacion.setText("Puntuación: " + juego.getPuntaje());
+                    puntuacion.setText(String.valueOf(juego.getPuntaje()));
                     enPausalbl.setText("");
 
                     movimiento = ahora;
@@ -177,6 +199,9 @@ public class JuegoController {
         dibujarCasillas();
         dibujarSerpiente();
         dibujarComida();
+        if (juego.isCrearObstaculos()) {
+            dibujarObstaculos();
+        }
     }
 
     private long velocidad() {

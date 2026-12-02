@@ -3,15 +3,15 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.JuegoController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.JuegoController">
    <children>
-      <Canvas fx:id="canva" height="400.0" width="400.0" />
       <Label fx:id="puntuacion" text="Label" textFill="#e00f0f" StackPane.alignment="TOP_LEFT">
          <StackPane.margin>
-            <Insets left="25.0" top="5.0" />
+            <Insets left="50.0" top="17.0" />
          </StackPane.margin>
          <font>
             <Font name="MartianMono NFP Bold" size="13.0" />
@@ -19,11 +19,20 @@
       </Label>
       <Label fx:id="enPausalbl" text="Label" StackPane.alignment="TOP_RIGHT">
          <StackPane.margin>
-            <Insets right="120.0" top="5.0" />
+            <Insets right="170.0" top="17.0" />
          </StackPane.margin>
          <font>
             <Font name="MartianMono NF Bold" size="13.0" />
          </font>
       </Label>
+      <ImageView fx:id="imagen" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="TOP_LEFT">
+         <StackPane.margin>
+            <Insets left="15.0" top="10.0" />
+         </StackPane.margin>
+      </ImageView>
+      <Canvas fx:id="canva" height="400.0" width="400.0">
+         <StackPane.margin>
+            <Insets top="20.0" />
+         </StackPane.margin></Canvas>
    </children>
 </StackPane>

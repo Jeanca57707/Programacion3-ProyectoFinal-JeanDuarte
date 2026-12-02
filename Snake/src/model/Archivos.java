@@ -20,7 +20,7 @@ public class Archivos {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO))) {
 
-            bw.write("Fecha\tHora\tNombre\tPuntos\tDificultad");
+            bw.write("Fecha\t\tHora\tNombre\tPuntos\tDificultad");
             bw.newLine();
             
             for (String s : listaTemporal) {

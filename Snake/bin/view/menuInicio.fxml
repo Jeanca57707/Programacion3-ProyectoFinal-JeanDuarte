@@ -37,10 +37,9 @@
          <children>
             <TextField fx:id="txtNombre" alignment="CENTER">
                <VBox.margin>
-                  <Insets left="100.0" right="100.0" />
+                  <Insets left="125.0" right="125.0" />
                </VBox.margin>
             </TextField>
-            <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="35.0" prefWidth="75.0" text="Jugar" />
             <ComboBox fx:id="dificultades" prefWidth="150.0" />
             <ComboBox fx:id="colorSerpiente" prefWidth="150.0" />
             <HBox alignment="CENTER" prefHeight="25.0" prefWidth="100.0">
@@ -48,6 +47,7 @@
                   <CheckBox fx:id="cbObstaculos" mnemonicParsing="false" text="Obstaculos" />
                </children>
             </HBox>
+            <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="35.0" prefWidth="75.0" text="Jugar" />
             <Label fx:id="mensaje" text="Label" />
          </children>
       </VBox>

@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 public class Juego {
 
@@ -24,6 +26,7 @@ public class Juego {
     private ComidaNormal comida;
     private ComidaBonus comidaBonus;
     private ComidaMegaBonus comidaMegaBonus;
+    private PauseTransition temporizadorComida;
 
     public void iniciarJuego() {
         x = 1;
@@ -38,6 +41,10 @@ public class Juego {
         crearObstaculos = false;
 
         generarSerpiente();
+
+        if (temporizadorComida != null) {
+            temporizadorComida.stop();
+        }
         generarComida();
     }
 
@@ -59,17 +66,19 @@ public class Juego {
                     continue start;
                 }
             }
-             for (Segmento sg : obstaculos) {
+            for (Segmento sg : obstaculos) {
                 if (sg.getCoordX() == foodX && sg.getCoordY() == foodY) {
                     continue start;
                 }
             }
             if (num == 10) {
                 comidaBonus = new ComidaBonus(foodX, foodY, 5, 3);
+                iniciarTempComida();
                 break;
 
             } else if (num == num2) {
                 comidaMegaBonus = new ComidaMegaBonus(foodX, foodY, 3, 5);
+                iniciarTempComida();
                 break;
 
             } else {
@@ -118,23 +127,26 @@ public class Juego {
             if (comida != null) {
                 puntaje.setPuntos(comida.getPuntos() + puntaje.getPuntos());
                 frutasComidas++;
-                if(isCrearObstaculos() && frutasComidas % 2 == 0){
+                if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
                 }
 
             } else if (comidaBonus != null) {
                 puntaje.setPuntos(comidaBonus.getPuntos() + puntaje.getPuntos());
                 frutasComidas++;
-                if(isCrearObstaculos() && frutasComidas % 2 == 0){
+                if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
                 }
 
             } else if (comidaMegaBonus != null) {
                 puntaje.setPuntos(comidaMegaBonus.getPuntos() + puntaje.getPuntos());
                 frutasComidas++;
-                if(isCrearObstaculos() && frutasComidas % 2 == 0){
+                if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
                 }
+            }
+            if (temporizadorComida != null) {
+                temporizadorComida.stop();
             }
             generarComida();
         }
@@ -159,6 +171,29 @@ public class Juego {
                 || serpiente.cabezaGetY() >= tablero.getAlto() || serpiente.cabezaGetY() < 0) {
 
             gameOver = true;
+        }
+    }
+
+    private void iniciarTempComida() {
+        if (temporizadorComida != null) {
+            temporizadorComida.stop();
+        }
+
+        if (comidaBonus != null) {
+            temporizadorComida = new PauseTransition(Duration.seconds(comidaBonus.getTiempo()));
+    
+        } else if (comidaMegaBonus != null) {
+            temporizadorComida = new PauseTransition(Duration.seconds(comidaMegaBonus.getTiempo()));
+        }
+        else{
+            return;
+        }
+        temporizadorComida.setOnFinished(e->{
+            generarComida();
+        });
+
+        if(!pausar){
+            temporizadorComida.playFromStart();
         }
     }
 
@@ -263,6 +298,15 @@ public class Juego {
 
     public void setPausar(boolean pausar) {
         this.pausar = pausar;
+
+        if(temporizadorComida != null){
+            if(pausar){
+                temporizadorComida.pause();
+            }
+            else{
+                temporizadorComida.play();
+            }
+        }
     }
 
     public boolean isCrearObstaculos() {

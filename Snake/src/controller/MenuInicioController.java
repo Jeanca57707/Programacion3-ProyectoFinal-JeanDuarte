@@ -1,19 +1,17 @@
 package controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.ImageView;
 import model.Archivos;
 import javafx.scene.image.Image;
 
 public class MenuInicioController {
-
-    @FXML private Label mensaje;
 
     @FXML private Button btnJugar;
 
@@ -37,6 +35,8 @@ public class MenuInicioController {
 
     private static boolean crearObs = false;
 
+    private Alert nombreAlert = new Alert(AlertType.ERROR);
+
     @FXML private void initialize(){
 
         dificultades.getItems().addAll("Normal", "Facil", "Dificil");
@@ -45,7 +45,6 @@ public class MenuInicioController {
         dificultades.setPromptText("Dificultad");
         dificultades.getSelectionModel().selectFirst();
         colorSerpiente.setPromptText("Color");
-        mensaje.setText("");
         serpienteIMGV.setImage(serpienteIMG);
         txtNombre.setPromptText("Nombre del jugador");
         Archivos.leerArchivo();
@@ -56,12 +55,11 @@ public class MenuInicioController {
         colorSkin = colorSerpiente.getSelectionModel().getSelectedItem();
         nombre = txtNombre.getText().trim();
 
-        if(dificultad == null){
-            mensaje.setText("Elija una dificultad");
-            return;
-        }
         if(nombre == null || nombre.isEmpty()){
-            mensaje.setText("Escriba su nombre para jugar");
+            nombreAlert.setTitle("Snake Game");
+            nombreAlert.setHeaderText("Nombre vacío");
+            nombreAlert.setContentText("Debe de ingresar un nombre para poder jugar");
+            nombreAlert.showAndWait();
             return;
         }
         if(colorSkin == null){

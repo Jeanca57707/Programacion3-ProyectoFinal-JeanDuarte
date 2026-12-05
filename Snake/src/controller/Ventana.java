@@ -15,6 +15,7 @@ public class Ventana {
         try {
             FXMLLoader loader = new FXMLLoader(Ventana.class.getResource("/view/" + ruta.trim() + ".fxml"));
             Scene scene = new Scene(loader.load());
+            scene.getStylesheets().add(Ventana.class.getResource("/css/estilos.css").toExternalForm());
             Stage stage = new Stage();
             stage.setTitle(titulo.trim());
             stage.initOwner(window);

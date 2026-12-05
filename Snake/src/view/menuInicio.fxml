@@ -48,7 +48,6 @@
                </children>
             </HBox>
             <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="35.0" prefWidth="75.0" text="Jugar" />
-            <Label fx:id="mensaje" text="Label" />
          </children>
       </VBox>
    </left>

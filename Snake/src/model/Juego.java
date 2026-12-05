@@ -14,6 +14,9 @@ public class Juego {
     private int ObsX;
     private int ObsY;
     private int frutasComidas;
+    private int manzanasComidas;
+    private int piniasComidas;
+    private int uvasComidas;
     private boolean gameOver;
     private boolean crecer;
     private boolean pausar;
@@ -30,8 +33,13 @@ public class Juego {
 
     public void iniciarJuego() {
         x = 1;
-        y = 0;
+        y = 0; 
+
         frutasComidas = 0;
+        manzanasComidas = 0;
+        piniasComidas = 0;
+        uvasComidas = 0;
+
         puntaje.reiniciarPuntaje();
         obstaculos.clear();
 
@@ -126,6 +134,7 @@ public class Juego {
 
             if (comida != null) {
                 puntaje.setPuntos(comida.getPuntos() + puntaje.getPuntos());
+                manzanasComidas++;
                 frutasComidas++;
                 if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
@@ -133,6 +142,7 @@ public class Juego {
 
             } else if (comidaBonus != null) {
                 puntaje.setPuntos(comidaBonus.getPuntos() + puntaje.getPuntos());
+                piniasComidas++;
                 frutasComidas++;
                 if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
@@ -140,6 +150,7 @@ public class Juego {
 
             } else if (comidaMegaBonus != null) {
                 puntaje.setPuntos(comidaMegaBonus.getPuntos() + puntaje.getPuntos());
+                uvasComidas++;
                 frutasComidas++;
                 if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
@@ -244,6 +255,19 @@ public class Juego {
         crecer = false;
     }
 
+    public void setPausar(boolean pausar) {
+        this.pausar = pausar;
+
+        if(temporizadorComida != null){
+            if(pausar){
+                temporizadorComida.pause();
+            }
+            else{
+                temporizadorComida.play();
+            }
+        }
+    }
+
     public int getX() {
         return x;
     }
@@ -296,19 +320,6 @@ public class Juego {
         return pausar;
     }
 
-    public void setPausar(boolean pausar) {
-        this.pausar = pausar;
-
-        if(temporizadorComida != null){
-            if(pausar){
-                temporizadorComida.pause();
-            }
-            else{
-                temporizadorComida.play();
-            }
-        }
-    }
-
     public boolean isCrearObstaculos() {
         return crearObstaculos;
     }
@@ -321,4 +332,15 @@ public class Juego {
         return obstaculos;
     }
 
+    public int getManzanasComidas() {
+        return manzanasComidas;
+    }
+
+    public int getPiniasComidas() {
+        return piniasComidas;
+    }
+
+    public int getUvasComidas() {
+        return uvasComidas;
+    }
 }

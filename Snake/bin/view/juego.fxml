@@ -11,7 +11,7 @@
    <children>
       <Label fx:id="puntuacion" text="Label" textFill="#e00f0f" StackPane.alignment="TOP_LEFT">
          <StackPane.margin>
-            <Insets left="50.0" top="17.0" />
+            <Insets left="47.0" top="17.0" />
          </StackPane.margin>
          <font>
             <Font name="MartianMono NFP Bold" size="13.0" />
@@ -27,7 +27,7 @@
       </Label>
       <ImageView fx:id="imagen" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="TOP_LEFT">
          <StackPane.margin>
-            <Insets left="15.0" top="10.0" />
+            <Insets left="12.0" top="10.0" />
          </StackPane.margin>
       </ImageView>
       <Canvas fx:id="canva" height="400.0" width="400.0">

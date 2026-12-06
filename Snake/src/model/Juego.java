@@ -11,22 +11,27 @@ public class Juego {
     private int y;
     private int foodX;
     private int foodY;
+    private int poisonFoodX;
+    private int poisonFoodY;
     private int ObsX;
     private int ObsY;
     private int frutasComidas;
     private int manzanasComidas;
     private int piniasComidas;
     private int uvasComidas;
+    private int manzanasEnvenenadas;
     private boolean gameOver;
     private boolean crecer;
     private boolean pausar;
     private boolean crearObstaculos;
     private boolean sinParedes;
+    private boolean envenenada;
     private Tablero tablero = new Tablero();
     private Serpiente serpiente = new Serpiente(new ArrayList<>());
     private Puntaje puntaje = new Puntaje();
     private List<Segmento> segmentos = serpiente.getSerpiente();
     private List<Segmento> obstaculos = new ArrayList<>();
+    private List<ComidaEnvenenada> comidasEnvenenadas = new ArrayList<>();
     private ComidaNormal comida;
     private ComidaBonus comidaBonus;
     private ComidaMegaBonus comidaMegaBonus;
@@ -40,15 +45,18 @@ public class Juego {
         manzanasComidas = 0;
         piniasComidas = 0;
         uvasComidas = 0;
+        manzanasEnvenenadas = 0;
 
         puntaje.reiniciarPuntaje();
         obstaculos.clear();
+        comidasEnvenenadas.clear();
 
         gameOver = false;
         crecer = false;
         pausar = false;
         crearObstaculos = false;
         sinParedes = false;
+        envenenada = false;
 
         generarSerpiente();
 
@@ -81,6 +89,11 @@ public class Juego {
                     continue start;
                 }
             }
+            for (ComidaEnvenenada ce : comidasEnvenenadas) {
+                if (ce.getFoodX() == foodX && ce.getFoodY() == foodY) {
+                    continue start;
+                }
+            }
             if (num == 10) {
                 comidaBonus = new ComidaBonus(foodX, foodY, 5, 3);
                 iniciarTempComida();
@@ -95,6 +108,42 @@ public class Juego {
                 comida = new ComidaNormal(foodX, foodY);
                 break;
             }
+        }
+    }
+
+    public void generarComidaEnvenenada() {
+        start: while (true) {
+
+            poisonFoodX = (int) (Math.random() * tablero.getAncho());
+            poisonFoodY = (int) (Math.random() * tablero.getAlto());
+
+            for (Segmento sg : segmentos) {
+                if (sg.getCoordX() == poisonFoodX && sg.getCoordY() == poisonFoodY) {
+                    continue start;
+                }
+            }
+            for (Segmento sg : obstaculos) {
+                if (sg.getCoordX() == poisonFoodX && sg.getCoordY() == poisonFoodY) {
+                    continue start;
+                }
+            }
+            for (ComidaEnvenenada ce : comidasEnvenenadas) {
+                if (ce.getFoodX() == poisonFoodX && ce.getFoodY() == poisonFoodY) {
+                    continue start;
+                }
+            }
+            if (comida != null && comida.getFoodX() == poisonFoodX && comida.getFoodY() == poisonFoodY) {
+                continue start;
+            }
+            if (comidaBonus != null && comidaBonus.getFoodX() == poisonFoodX && comidaBonus.getFoodY() == poisonFoodY) {
+                continue start;
+            }
+            if (comidaMegaBonus != null && comidaMegaBonus.getFoodX() == poisonFoodX
+                    && comidaMegaBonus.getFoodY() == poisonFoodY) {
+                continue start;
+            }
+            comidasEnvenenadas.add(new ComidaEnvenenada(poisonFoodX, poisonFoodY, -2));
+            break;
         }
     }
 
@@ -131,6 +180,17 @@ public class Juego {
 
     public void comerComida() {
 
+        for (int i = 0; i < comidasEnvenenadas.size(); i++) {
+            if (serpiente.cabezaGetX() == comidasEnvenenadas.get(i).getFoodX()
+                    && serpiente.cabezaGetY() == comidasEnvenenadas.get(i).getFoodY()) {
+
+                manzanasEnvenenadas++;
+                puntaje.setPuntos(comidasEnvenenadas.get(i).getPuntos() + puntaje.getPuntos());
+                comidasEnvenenadas.remove(i);
+
+                break;
+            }
+        }
         if (serpiente.cabezaGetX() == foodX && serpiente.cabezaGetY() == foodY) {
             crecer = true;
 
@@ -140,6 +200,9 @@ public class Juego {
                 frutasComidas++;
                 if (isCrearObstaculos() && frutasComidas % 2 == 0) {
                     generarObstaculos();
+                }
+                if (envenenada && manzanasComidas % 2 == 0) {
+                    generarComidaEnvenenada();
                 }
 
             } else if (comidaBonus != null) {
@@ -179,6 +242,9 @@ public class Juego {
                 gameOver = true;
                 break;
             }
+        }
+        if (manzanasEnvenenadas >= 5) {
+            gameOver = true;
         }
         if (!sinParedes) {
             if (serpiente.cabezaGetX() >= tablero.getAncho() || serpiente.cabezaGetX() < 0
@@ -264,7 +330,7 @@ public class Juego {
             cabeza.setCoordX(0);
         }
         if (serpiente.cabezaGetX() < 0) {
-           cabeza.setCoordX(tablero.getAncho() - 1);
+            cabeza.setCoordX(tablero.getAncho() - 1);
         }
         if (serpiente.cabezaGetY() >= tablero.getAlto()) {
             cabeza.setCoordY(0);
@@ -368,5 +434,29 @@ public class Juego {
 
     public void setSinParedes(boolean sinParedes) {
         this.sinParedes = sinParedes;
+    }
+
+    public int getManzanasEnvenenadas() {
+        return manzanasEnvenenadas;
+    }
+
+    public void setManzanasEnvenenadas(int manzanasEnvenenadas) {
+        this.manzanasEnvenenadas = manzanasEnvenenadas;
+    }
+
+    public boolean isEnvenenada() {
+        return envenenada;
+    }
+
+    public void setEnvenenada(boolean envenenada) {
+        this.envenenada = envenenada;
+    }
+
+    public List<ComidaEnvenenada> getComidasEnvenenadas() {
+        return comidasEnvenenadas;
+    }
+
+    public void setComidasEnvenenadas(List<ComidaEnvenenada> comidasEnvenenadas) {
+        this.comidasEnvenenadas = comidasEnvenenadas;
     }
 }

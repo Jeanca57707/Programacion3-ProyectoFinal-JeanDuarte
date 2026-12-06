@@ -38,6 +38,8 @@ public class JuegoController {
 
     private Image imagenComidaMegaBonus = new Image(getClass().getResource("/grapes.png").toExternalForm());
 
+    private Image imagenComidaEnvenenada = new Image(getClass().getResource("/poisonApple.png").toExternalForm());
+
     private static Juego juego = new Juego();
 
     @FXML
@@ -134,6 +136,12 @@ public class JuegoController {
                     juego.getComidaMegaBonus().getFoodY() * tamanio, tamanio, tamanio);
 
         }
+        if (!juego.getComidasEnvenenadas().isEmpty()) {
+            for (ComidaEnvenenada ce : juego.getComidasEnvenenadas()) {
+                gc.drawImage(imagenComidaEnvenenada, ce.getFoodX() * tamanio,
+                        ce.getFoodY() * tamanio, tamanio, tamanio);
+            }
+        }
     }
 
     private void iniciar() {
@@ -147,17 +155,22 @@ public class JuegoController {
                     enPausalbl.setText("En pausa");
                     return;
                 }
+                
                 if (MenuInicioController.isCrearObs()) {
                     juego.setCrearObstaculos(true);
                 }
-                if(MenuInicioController.isSinParedes()){
+                if (MenuInicioController.isSinParedes()) {
                     juego.setSinParedes(true);
                 }
+                if(MenuInicioController.isEnvenenada()){
+                    juego.setEnvenenada(true);
+                }
+
                 if (ahora - movimiento >= velocidad()) {
 
                     juego.moverSerpiente();
 
-                    if(juego.isSinParedes()){
+                    if (juego.isSinParedes()) {
                         juego.reaparecerAlOtroLado();
                     }
                     juego.verificarPartida();

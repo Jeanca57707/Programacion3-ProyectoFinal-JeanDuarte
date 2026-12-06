@@ -29,7 +29,7 @@ public class MenuInicioController {
     private TextField txtNombre;
 
     @FXML
-    private CheckBox cbObstaculos, cbSinParedes;
+    private CheckBox cbObstaculos, cbSinParedes, cbComidaEnvenenada;
 
     private Image serpienteIMG = new Image(getClass().getResource("/Serpiente.png").toExternalForm());
 
@@ -39,9 +39,11 @@ public class MenuInicioController {
 
     private static String nombre = null;
 
-    private static boolean crearObs = false;
+    private static boolean crearObs;
 
-    private static boolean sinParedes = false;
+    private static boolean sinParedes;
+
+    private static  boolean envenenadas;
 
     private Alert nombreAlert = new Alert(AlertType.ERROR);
 
@@ -59,6 +61,7 @@ public class MenuInicioController {
         Archivos.leerArchivo();
         sinParedes = false;
         crearObs = false;
+        envenenadas = false;
     }
 
     @FXML
@@ -84,6 +87,9 @@ public class MenuInicioController {
         if (cbSinParedes.isSelected()) {
             sinParedes = true;
         }
+        if(cbComidaEnvenenada.isSelected()){
+            envenenadas = true;
+        }
         btnJugar.getScene().getWindow().hide();
         Ventana.abrir("juego", "Snake Game", btnJugar.getScene().getWindow());
     }
@@ -106,5 +112,9 @@ public class MenuInicioController {
 
     public static boolean isSinParedes() {
         return sinParedes;
+    }
+
+    public static boolean isEnvenenada() {
+        return envenenadas;
     }
 }

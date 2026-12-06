@@ -46,6 +46,7 @@
                <children>
                   <CheckBox fx:id="cbObstaculos" mnemonicParsing="false" text="Obstaculos" />
                   <CheckBox fx:id="cbSinParedes" mnemonicParsing="false" text="Sin paredes" />
+                  <CheckBox fx:id="cbComidaEnvenenada" mnemonicParsing="false" text="Envenenada" />
                </children>
             </HBox>
             <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="35.0" prefWidth="75.0" text="Jugar" />

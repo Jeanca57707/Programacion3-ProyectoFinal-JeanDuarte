@@ -10,20 +10,26 @@
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="400.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameOverController">
    <children>
-      <Label text="GAME OVER">
+      <Label styleClass="game-over-label" text="GAME OVER">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <VBox alignment="CENTER" prefHeight="32.0" prefWidth="400.0">
+      <VBox alignment="CENTER" prefHeight="32.0" prefWidth="100.0" styleClass="vbox-puntuacion">
          <children>
-            <Label text="PUNTUACION FINAL" />
-            <Label fx:id="lblPuntuacionFinal" text="Label" />
+            <Label text="PUNTUACION FINAL">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
+            <Label fx:id="lblPuntuacionFinal" text="Label">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
          </children>
       </VBox>
-      <VBox alignment="CENTER_LEFT" prefHeight="153.0" prefWidth="400.0" spacing="5.0">
+      <VBox alignment="CENTER_LEFT" prefHeight="153.0" prefWidth="120.0" spacing="5.0" styleClass="vbox-frutas">
          <padding>
-            <Insets left="40.0" right="20.0" />
+            <Insets left="20.0" right="20.0" />
          </padding>
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0">
@@ -37,10 +43,13 @@
                      <HBox.margin>
                         <Insets left="5.0" />
                      </HBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
                   </Label>
                   <Label fx:id="lblManzanas" text="Label">
                      <padding>
-                        <Insets left="163.0" />
+                        <Insets left="180.0" />
                      </padding>
                   </Label>
                </children>
@@ -48,10 +57,13 @@
             <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <ImageView fx:id="imgPinia" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label text="Piñas" />
+                  <Label text="Piñas">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                   <Label fx:id="lblPinias" text="Label">
                      <padding>
-                        <Insets left="190.0" />
+                        <Insets left="208.0" />
                      </padding>
                   </Label>
                </children>
@@ -59,10 +71,13 @@
             <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <ImageView fx:id="imgUvas" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label text="Uvas" />
+                  <Label text="Uvas">
+                     <font>
+                        <Font name="System Bold" size="11.0" />
+                     </font></Label>
                   <Label fx:id="lblUvas" text="Label">
                      <padding>
-                        <Insets left="193.0" />
+                        <Insets left="213.0" />
                      </padding>
                   </Label>
                </children>
@@ -71,9 +86,12 @@
       </VBox>
       <HBox alignment="CENTER" prefHeight="51.0" prefWidth="400.0" spacing="20.0">
          <children>
-            <Button fx:id="btnReiniciar" mnemonicParsing="false" onAction="#reiniciar" prefHeight="30.0" prefWidth="130.0" text="Reiniciar" />
-            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#menuInicio" prefHeight="30.0" prefWidth="130.0" text="Menú" />
+            <Button fx:id="btnReiniciar" mnemonicParsing="false" onAction="#reiniciar" prefHeight="30.0" prefWidth="130.0" styleClass="button-reiniciar" text="Reiniciar" />
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#menuInicio" prefHeight="30.0" prefWidth="130.0" styleClass="button-menu" text="Menú" />
          </children>
       </HBox>
    </children>
+   <padding>
+      <Insets left="20.0" right="20.0" />
+   </padding>
 </VBox>

@@ -49,7 +49,7 @@
                   <CheckBox fx:id="cbComidaEnvenenada" mnemonicParsing="false" text="Envenenada" />
                </children>
             </HBox>
-            <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="30.0" prefWidth="130.0" text="Jugar" />
+            <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="30.0" prefWidth="130.0" text="Jugar" styleClass="button-jugar"/>
          </children>
       </VBox>
    </left>

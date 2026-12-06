@@ -2,18 +2,39 @@
     -fx-background-color: #E8DCCB;
 }
 
-.combo-box{
-    -fx-backgroundcolor:#FFFFFF;
-    -fx-text-fill: black;
+.game-over-label{
+    -fx-text-fill: #D94B45; 
+    -fx-font-family: "Poppins";
+    -fx-font-weight: bold;
 }
 
-.button{
-    -fx-text-fill: black;
-    -fx-background-color: white;
+.button-jugar, .button-reiniciar{
+    -fx-text-fill: white;
+    -fx-background-color: #579B45;
     -fx-font-weight: bold;
     -fx-cursor: hand;
     -fx-background-radius: 5;
     -fx-font-family: "Poppins";
-    -fx-border-color: black;
     -fx-border-radius: 5;
+}
+.button-jugar:hover, .button-reiniciar:hover {
+    -fx-background-color: #467F38;
+}
+
+.button-menu{
+    -fx-text-fill: white;
+    -fx-background-color: #493626;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+    -fx-font-family: "Poppins";
+    -fx-border-radius: 5;
+}
+.button-menu:hover {
+    -fx-background-color: #654B35;
+}
+
+.vbox-puntuacion, .vbox-frutas, .hbox-puntuacion{
+    -fx-background-radius: 5;
+    -fx-background-color: #F7F0E6;
 }

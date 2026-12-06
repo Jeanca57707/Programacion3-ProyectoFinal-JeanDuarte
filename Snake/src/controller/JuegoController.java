@@ -15,10 +15,7 @@ import model.*;
 public class JuegoController {
 
     @FXML
-    private Label puntuacion;
-
-    @FXML
-    private Label enPausalbl;
+    private Label puntuacion, enPausalbl;
 
     @FXML
     private Canvas canva;

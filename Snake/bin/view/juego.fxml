@@ -4,35 +4,36 @@
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.JuegoController">
+<VBox alignment="CENTER" prefHeight="430.0" prefWidth="420.0" spacing="5.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.JuegoController">
    <children>
-      <Label fx:id="puntuacion" text="Label" textFill="#e00f0f" StackPane.alignment="TOP_LEFT">
-         <StackPane.margin>
-            <Insets left="47.0" top="17.0" />
-         </StackPane.margin>
-         <font>
-            <Font name="MartianMono NFP Bold" size="13.0" />
-         </font>
-      </Label>
-      <Label fx:id="enPausalbl" text="Label" StackPane.alignment="TOP_RIGHT">
-         <StackPane.margin>
-            <Insets right="170.0" top="17.0" />
-         </StackPane.margin>
-         <font>
-            <Font name="MartianMono NF Bold" size="13.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="imagen" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="TOP_LEFT">
-         <StackPane.margin>
-            <Insets left="12.0" top="10.0" />
-         </StackPane.margin>
-      </ImageView>
-      <Canvas fx:id="canva" height="400.0" width="400.0">
-         <StackPane.margin>
-            <Insets top="20.0" />
-         </StackPane.margin></Canvas>
+      <HBox alignment="CENTER_LEFT" maxWidth="400.0" prefHeight="35.0" prefWidth="400.0" spacing="5.0" styleClass="hbox-puntuacion">
+         <VBox.margin>
+            <Insets top="5.0" />
+         </VBox.margin>
+         <children>
+            <ImageView fx:id="imagen" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
+            <Label fx:id="puntuacion" text="Label" />
+            <Label fx:id="enPausalbl" text="Label">
+               <HBox.margin>
+                  <Insets left="140.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+         <padding>
+            <Insets left="3.0" right="20.0" />
+         </padding>
+      </HBox>
+      <StackPane prefHeight="420.0" prefWidth="420.0">
+         <children>
+            <Canvas fx:id="canva" height="400.0" width="400.0" />
+         </children>
+         <VBox.margin>
+            <Insets bottom="10.0" />
+         </VBox.margin>
+      </StackPane>
    </children>
-</StackPane>
+</VBox>

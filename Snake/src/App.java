@@ -15,7 +15,7 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         try {
             Scene scene = new Scene(FXMLLoader.load(getClass().getResource("/view/menuInicio.fxml")));
-            scene.getStylesheets().add(Ventana.class.getResource("/css/estilos.css").toExternalForm());
+            scene.getStylesheets().add(Ventana.class.getResource("/css/estilos.css").toExternalForm()); 
             stage.setTitle("Snake Game");
             stage.setScene(scene);
             stage.show();

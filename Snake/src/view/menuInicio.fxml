@@ -16,7 +16,7 @@
    <top>
       <HBox alignment="CENTER" prefHeight="143.0" prefWidth="600.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Snake Game">
+            <Label text="Snake Game" styleClass="titulo-label">
                <font>
                   <Font name="Corbel Bold" size="36.0" />
                </font>
@@ -24,7 +24,7 @@
                   <Insets top="50.0" />
                </HBox.margin>
             </Label>
-            <ImageView fx:id="serpienteIMGV" fitHeight="95.0" fitWidth="111.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="serpienteIMGV" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                <HBox.margin>
                   <Insets top="20.0" />
                </HBox.margin>
@@ -32,25 +32,35 @@
          </children>
       </HBox>
    </top>
-   <left>
-      <VBox alignment="CENTER" prefHeight="271.0" prefWidth="400.0" spacing="20.0" BorderPane.alignment="CENTER">
+   <center>
+      <VBox alignment="CENTER" prefHeight="270.0" prefWidth="246.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <TextField fx:id="txtNombre" alignment="CENTER">
+            <TextField fx:id="txtNombre">
                <VBox.margin>
-                  <Insets left="125.0" right="125.0" />
+                  <Insets left="42.0" right="42.0" />
                </VBox.margin>
             </TextField>
             <ComboBox fx:id="dificultades" prefWidth="150.0" />
             <ComboBox fx:id="colorSerpiente" prefWidth="150.0" />
-            <HBox alignment="CENTER" prefHeight="25.0" prefWidth="100.0" spacing="25.0">
-               <children>
-                  <CheckBox fx:id="cbObstaculos" mnemonicParsing="false" text="Obstaculos" />
-                  <CheckBox fx:id="cbSinParedes" mnemonicParsing="false" text="Sin paredes" />
-                  <CheckBox fx:id="cbComidaEnvenenada" mnemonicParsing="false" text="Envenenada" />
-               </children>
-            </HBox>
-            <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="30.0" prefWidth="130.0" text="Jugar" styleClass="button-jugar"/>
+            <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="30.0" prefWidth="150.0" styleClass="button-jugar" text="Jugar" />
          </children>
       </VBox>
-   </left>
+   </center>
+   <right>
+      <VBox prefHeight="257.0" prefWidth="164.0" spacing="20.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Modos de juego">
+               <VBox.margin>
+                  <Insets top="45.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <CheckBox fx:id="cbSinParedes" mnemonicParsing="false" text="Sin paredes" />
+            <CheckBox fx:id="cbObstaculos" mnemonicParsing="false" text="Obstaculos" />
+            <CheckBox fx:id="cbComidaEnvenenada" mnemonicParsing="false" text="Frutas envenenadas" />
+         </children>
+      </VBox>
+   </right>
 </BorderPane>

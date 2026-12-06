@@ -7,6 +7,11 @@
     -fx-font-family: "Poppins";
     -fx-font-weight: bold;
 }
+.titulo-label{
+    -fx-font-family: "Poppins";
+    -fx-font-weight: bold;
+    -fx-text-fill: #493626;
+}
 
 .button-jugar, .button-reiniciar{
     -fx-text-fill: white;
@@ -37,4 +42,94 @@
 .vbox-puntuacion, .vbox-frutas, .hbox-puntuacion{
     -fx-background-radius: 5;
     -fx-background-color: #F7F0E6;
+}
+
+.check-box{
+    -fx-text-fill: #493626;
+    -fx-font-weight: bold;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.check-box .box{
+
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-border-color: #C8B9A5;
+    -fx-border-radius: 5;
+    -fx-border-width: 1.2;
+}
+
+.check-box:hover .box{
+    -fx-border-color: #579B45;
+}
+
+.check-box:selected .box{
+    -fx-background-color: #579B45;
+    -fx-border-color: #579B45;
+
+}
+
+.check-box.check-box:selected .mark{
+    -fx-background-color: white;
+}
+
+.combo-box{
+
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #C8B9A5;
+    -fx-border-width: 1.2;
+    -fx-font-weight: bold;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+
+    -fx-text-fill: #493626;
+}
+
+.combo-box :hover{
+    -fx-border-color: #579B45;
+}
+
+.combo-box:focused{
+    -fx-border-color: #579B45;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.combo-box .list-view{
+    -fx-text-fill: #493626;
+    -fx-font-family: "Poppins";
+    -fx-background-color: transparent;
+}
+
+.combo-box .list-cell{
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-border-color: #C8B9A5;
+}
+
+.combo-box .list-cell:hover{
+    -fx-background-color: #E8F2E3;
+    -fx-text-fill: #579B45;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #579B45;
+    -fx-text-fill: white;
+}
+
+.text-field{
+    -fx-background-color: white;
+    -fx-text-fill: #493626;
+    -fx-prompt-text-fill: #B5A99C;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #C8B9A5;
+    -fx-border-width: 1.2;
 }

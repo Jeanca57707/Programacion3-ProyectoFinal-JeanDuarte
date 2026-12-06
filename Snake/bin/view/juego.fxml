@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <VBox alignment="CENTER" prefHeight="430.0" prefWidth="420.0" spacing="5.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.JuegoController">
    <children>
@@ -16,11 +17,17 @@
          </VBox.margin>
          <children>
             <ImageView fx:id="imagen" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-            <Label fx:id="puntuacion" text="Label" />
+            <Label fx:id="puntuacion" text="Label" textFill="#e21616">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <Label fx:id="enPausalbl" text="Label">
                <HBox.margin>
                   <Insets left="140.0" />
                </HBox.margin>
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
             </Label>
          </children>
          <padding>

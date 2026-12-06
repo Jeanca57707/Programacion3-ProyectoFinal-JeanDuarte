@@ -62,9 +62,9 @@ public class JuegoController {
             for (int j = 0; j < juego.getTablero().getAlto(); j++) {
 
                 if ((i + j) % 2 == 0) {
-                    gc.setFill(Color.web("75AAD7"));
+                    gc.setFill(Color.web("C2FF5A"));
                 } else {
-                    gc.setFill(Color.web("49A2D1"));
+                    gc.setFill(Color.web("AEF64C"));
                 }
 
                 gc.fillRect(i * juego.getTablero().getTamanioCasilla(), j * juego.getTablero().getTamanioCasilla(),
@@ -242,7 +242,7 @@ public class JuegoController {
         String color = null;
 
         if (MenuInicioController.getColorSkin().equals("Verde")) {
-            color = "74E946";
+            color = "47CC61";
         }
         if (MenuInicioController.getColorSkin().equals("Rojo")) {
             color = "F04444";

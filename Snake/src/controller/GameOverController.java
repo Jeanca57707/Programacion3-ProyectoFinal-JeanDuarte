@@ -35,7 +35,7 @@ public class GameOverController {
     @FXML
     private void initialize() {
         guardar();
-        lblPuntuacionFinal.setText("Puntuación Final: " + juego.getPuntaje());
+        lblPuntuacionFinal.setText(String.valueOf(juego.getPuntaje()));
         lblManzanas.setText(String.valueOf(juego.getManzanasComidas()));
         lblPinias.setText(String.valueOf(juego.getPiniasComidas()));
         lblUvas.setText(String.valueOf(juego.getUvasComidas()));

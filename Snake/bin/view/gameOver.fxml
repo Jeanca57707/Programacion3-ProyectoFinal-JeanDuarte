@@ -8,75 +8,71 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="400.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameOverController">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="400.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameOverController">
    <children>
-      <Label text="GAME OVER" textFill="#db0d0d">
-         <VBox.margin>
-            <Insets bottom="10.0" />
-         </VBox.margin>
+      <Label text="GAME OVER">
          <font>
-            <Font name="Corbel Bold" size="48.0" />
+            <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="lblPuntuacionFinal" text="Label">
-         <VBox.margin>
-            <Insets bottom="40.0" />
-         </VBox.margin>
-         <font>
-            <Font name="MartianMono NF Bold" size="13.0" />
-         </font>
-      </Label>
-      <HBox alignment="CENTER" prefHeight="40.0" spacing="15.0">
+      <VBox alignment="CENTER" prefHeight="32.0" prefWidth="400.0">
          <children>
-            <ImageView fx:id="imgManzana" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-               <HBox.margin>
-                  <Insets left="5.0" />
-               </HBox.margin>
-            </ImageView>
-            <Label fx:id="lblManzanas" text="Label">
-               <font>
-                  <Font name="MartianMono NF Bold" size="11.0" />
-               </font>
-               <HBox.margin>
-                  <Insets left="3.0" top="4.0" />
-               </HBox.margin>
-            </Label>
+            <Label text="PUNTUACION FINAL" />
+            <Label fx:id="lblPuntuacionFinal" text="Label" />
          </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="40.0" spacing="15.0">
+      </VBox>
+      <VBox alignment="CENTER_LEFT" prefHeight="153.0" prefWidth="400.0" spacing="5.0">
+         <padding>
+            <Insets left="40.0" right="20.0" />
+         </padding>
          <children>
-            <ImageView fx:id="imgPinia" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ImageView>
-            <Label fx:id="lblPinias" text="Label">
-               <font>
-                  <Font name="MartianMono NF Bold" size="11.0" />
-               </font>
-               <HBox.margin>
-                  <Insets top="4.0" />
-               </HBox.margin>
-            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <ImageView fx:id="imgManzana" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label text="Manzanas">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Label fx:id="lblManzanas" text="Label">
+                     <padding>
+                        <Insets left="163.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <ImageView fx:id="imgPinia" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label text="Piñas" />
+                  <Label fx:id="lblPinias" text="Label">
+                     <padding>
+                        <Insets left="190.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <ImageView fx:id="imgUvas" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label text="Uvas" />
+                  <Label fx:id="lblUvas" text="Label">
+                     <padding>
+                        <Insets left="193.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
          </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="40.0" spacing="15.0">
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="51.0" prefWidth="400.0" spacing="20.0">
          <children>
-            <ImageView fx:id="imgUvas" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" />
-            <Label fx:id="lblUvas" text="Label">
-               <font>
-                  <Font name="MartianMono NF Bold" size="11.0" />
-               </font>
-               <HBox.margin>
-                  <Insets top="4.0" />
-               </HBox.margin>
-            </Label>
-         </children>
-      </HBox>
-      <HBox alignment="BOTTOM_CENTER" prefHeight="47.0" prefWidth="400.0" spacing="25.0">
-         <children>
-            <Button fx:id="btnReiniciar" mnemonicParsing="false" onAction="#reiniciar" prefHeight="35.0" prefWidth="75.0" text="Reiniciar" />
-            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#menuInicio" prefHeight="35.0" prefWidth="75.0" text="Menú" />
+            <Button fx:id="btnReiniciar" mnemonicParsing="false" onAction="#reiniciar" prefHeight="30.0" prefWidth="130.0" text="Reiniciar" />
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#menuInicio" prefHeight="30.0" prefWidth="130.0" text="Menú" />
          </children>
       </HBox>
    </children>

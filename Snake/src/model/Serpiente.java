@@ -30,4 +30,6 @@ public class Serpiente {
     public int cabezaGetY(){
         return cabezaSerpiente().getCoordY();
     }
+
+    
 }

@@ -61,8 +61,8 @@ public class Archivos {
 
         copia.sort((p1, p2) -> {
 
-            int puntos1 = Integer.parseInt(p1.split("\t")[3]);
-            int puntos2 = Integer.parseInt(p2.split("\t")[3]);
+            int puntos1 = Integer.parseInt(p1.split("\t")[3].trim());
+            int puntos2 = Integer.parseInt(p2.split("\t")[3].trim());
 
             return Integer.compare(puntos2, puntos1);
         });

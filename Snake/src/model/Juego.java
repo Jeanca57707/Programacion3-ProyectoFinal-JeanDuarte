@@ -21,6 +21,7 @@ public class Juego {
     private boolean crecer;
     private boolean pausar;
     private boolean crearObstaculos;
+    private boolean sinParedes;
     private Tablero tablero = new Tablero();
     private Serpiente serpiente = new Serpiente(new ArrayList<>());
     private Puntaje puntaje = new Puntaje();
@@ -33,7 +34,7 @@ public class Juego {
 
     public void iniciarJuego() {
         x = 1;
-        y = 0; 
+        y = 0;
 
         frutasComidas = 0;
         manzanasComidas = 0;
@@ -47,6 +48,7 @@ public class Juego {
         crecer = false;
         pausar = false;
         crearObstaculos = false;
+        sinParedes = false;
 
         generarSerpiente();
 
@@ -178,10 +180,11 @@ public class Juego {
                 break;
             }
         }
-        if (serpiente.cabezaGetX() >= tablero.getAncho() || serpiente.cabezaGetX() < 0
-                || serpiente.cabezaGetY() >= tablero.getAlto() || serpiente.cabezaGetY() < 0) {
-
-            gameOver = true;
+        if (!sinParedes) {
+            if (serpiente.cabezaGetX() >= tablero.getAncho() || serpiente.cabezaGetX() < 0
+                    || serpiente.cabezaGetY() >= tablero.getAlto() || serpiente.cabezaGetY() < 0) {
+                gameOver = true;
+            }
         }
     }
 
@@ -192,18 +195,17 @@ public class Juego {
 
         if (comidaBonus != null) {
             temporizadorComida = new PauseTransition(Duration.seconds(comidaBonus.getTiempo()));
-    
+
         } else if (comidaMegaBonus != null) {
             temporizadorComida = new PauseTransition(Duration.seconds(comidaMegaBonus.getTiempo()));
-        }
-        else{
+        } else {
             return;
         }
-        temporizadorComida.setOnFinished(e->{
+        temporizadorComida.setOnFinished(e -> {
             generarComida();
         });
 
-        if(!pausar){
+        if (!pausar) {
             temporizadorComida.playFromStart();
         }
     }
@@ -255,14 +257,30 @@ public class Juego {
         crecer = false;
     }
 
+    public void reaparecerAlOtroLado() {
+        Segmento cabeza = serpiente.cabezaSerpiente();
+
+        if (serpiente.cabezaGetX() >= tablero.getAncho()) {
+            cabeza.setCoordX(0);
+        }
+        if (serpiente.cabezaGetX() < 0) {
+           cabeza.setCoordX(tablero.getAncho() - 1);
+        }
+        if (serpiente.cabezaGetY() >= tablero.getAlto()) {
+            cabeza.setCoordY(0);
+        }
+        if (serpiente.cabezaGetY() < 0) {
+            cabeza.setCoordY(tablero.getAlto() - 1);
+        }
+    }
+
     public void setPausar(boolean pausar) {
         this.pausar = pausar;
 
-        if(temporizadorComida != null){
-            if(pausar){
+        if (temporizadorComida != null) {
+            if (pausar) {
                 temporizadorComida.pause();
-            }
-            else{
+            } else {
                 temporizadorComida.play();
             }
         }
@@ -342,5 +360,13 @@ public class Juego {
 
     public int getUvasComidas() {
         return uvasComidas;
+    }
+
+    public boolean isSinParedes() {
+        return sinParedes;
+    }
+
+    public void setSinParedes(boolean sinParedes) {
+        this.sinParedes = sinParedes;
     }
 }

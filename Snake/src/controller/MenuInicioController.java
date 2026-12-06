@@ -13,17 +13,23 @@ import javafx.scene.image.Image;
 
 public class MenuInicioController {
 
-    @FXML private Button btnJugar;
+    @FXML
+    private Button btnJugar;
 
-    @FXML private ComboBox<String> dificultades;
+    @FXML
+    private ComboBox<String> dificultades;
 
-    @FXML private ComboBox<String> colorSerpiente;
+    @FXML
+    private ComboBox<String> colorSerpiente;
 
-    @FXML private ImageView serpienteIMGV;
+    @FXML
+    private ImageView serpienteIMGV;
 
-    @FXML private TextField txtNombre;
+    @FXML
+    private TextField txtNombre;
 
-    @FXML private CheckBox cbObstaculos;
+    @FXML
+    private CheckBox cbObstaculos, cbSinParedes;
 
     private Image serpienteIMG = new Image(getClass().getResource("/Serpiente.png").toExternalForm());
 
@@ -35,58 +41,70 @@ public class MenuInicioController {
 
     private static boolean crearObs = false;
 
+    private static boolean sinParedes = false;
+
     private Alert nombreAlert = new Alert(AlertType.ERROR);
 
-    @FXML private void initialize(){
+    @FXML
+    private void initialize() {
 
         dificultades.getItems().addAll("Normal", "Facil", "Dificil");
-        colorSerpiente.getItems().addAll("Verde", "Rojo", "Amarillo", "Naranja", "Morado", "Blanco", "Negro"
-            ,"Blanco y negro");
+        colorSerpiente.getItems().addAll("Verde", "Rojo", "Amarillo", "Naranja", "Morado", "Blanco", "Negro",
+                "Blanco y negro");
         dificultades.setPromptText("Dificultad");
         dificultades.getSelectionModel().selectFirst();
         colorSerpiente.setPromptText("Color");
         serpienteIMGV.setImage(serpienteIMG);
         txtNombre.setPromptText("Nombre del jugador");
         Archivos.leerArchivo();
+        sinParedes = false;
+        crearObs = false;
     }
 
-    @FXML private void jugar(){
+    @FXML
+    private void jugar() {
         dificultad = dificultades.getSelectionModel().getSelectedItem();
         colorSkin = colorSerpiente.getSelectionModel().getSelectedItem();
         nombre = txtNombre.getText().trim();
 
-        if(nombre == null || nombre.isEmpty()){
+        if (nombre == null || nombre.isEmpty()) {
             nombreAlert.setTitle("Snake Game");
             nombreAlert.setHeaderText("Nombre vacío");
             nombreAlert.setContentText("Debe de ingresar un nombre para poder jugar");
             nombreAlert.showAndWait();
             return;
         }
-        if(colorSkin == null){
+        if (colorSkin == null) {
             colorSerpiente.getSelectionModel().selectFirst();
             colorSkin = colorSerpiente.getSelectionModel().getSelectedItem();
         }
-        if(cbObstaculos.isSelected()){
+        if (cbObstaculos.isSelected()) {
             crearObs = true;
+        }
+        if (cbSinParedes.isSelected()) {
+            sinParedes = true;
         }
         btnJugar.getScene().getWindow().hide();
         Ventana.abrir("juego", "Snake Game", btnJugar.getScene().getWindow());
     }
 
-    public static String getDificultad(){
+    public static String getDificultad() {
         return dificultad;
-    } 
+    }
 
-    public static String getColorSkin(){
+    public static String getColorSkin() {
         return colorSkin;
     }
-    public static String nombreJugador(){
+
+    public static String nombreJugador() {
         return nombre;
-    } 
-    public static boolean isCrearObs(){
+    }
+
+    public static boolean isCrearObs() {
         return crearObs;
     }
-    public static void setCrearObs(boolean crearObs) {
-        MenuInicioController.crearObs = crearObs;
+
+    public static boolean isSinParedes() {
+        return sinParedes;
     }
 }

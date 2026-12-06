@@ -1,6 +1,6 @@
 Fecha		Hora	Nombre	Puntos	Dificultad
-2026-12-05	01:06	Jeanca	73	Dificil
-2026-12-05	01:09	Jeanca	70	Normal
-2026-12-02	10:24	Pablito	68	Dificil
-2026-12-02	03:35	Juanito	62	Normal
-2026-12-02	05:32	Juan	61	Normal
+2026-12-05	01:06	Jeanca	 73	    Dificil
+2026-12-05	01:09	Jeanca	 70	    Normal
+2026-12-02	10:24	Pablito	 68	    Dificil
+2026-12-02	03:35	Juanito	 62	    Normal
+2026-12-02	05:32	Juan	 61	    Normal

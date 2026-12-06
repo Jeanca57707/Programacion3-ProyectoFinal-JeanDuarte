@@ -42,9 +42,10 @@
             </TextField>
             <ComboBox fx:id="dificultades" prefWidth="150.0" />
             <ComboBox fx:id="colorSerpiente" prefWidth="150.0" />
-            <HBox alignment="CENTER" prefHeight="25.0" prefWidth="100.0">
+            <HBox alignment="CENTER" prefHeight="25.0" prefWidth="100.0" spacing="25.0">
                <children>
                   <CheckBox fx:id="cbObstaculos" mnemonicParsing="false" text="Obstaculos" />
+                  <CheckBox fx:id="cbSinParedes" mnemonicParsing="false" text="Sin paredes" />
                </children>
             </HBox>
             <Button fx:id="btnJugar" mnemonicParsing="false" onAction="#jugar" prefHeight="35.0" prefWidth="75.0" text="Jugar" />

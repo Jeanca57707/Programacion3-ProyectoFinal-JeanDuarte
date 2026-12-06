@@ -150,10 +150,16 @@ public class JuegoController {
                 if (MenuInicioController.isCrearObs()) {
                     juego.setCrearObstaculos(true);
                 }
+                if(MenuInicioController.isSinParedes()){
+                    juego.setSinParedes(true);
+                }
                 if (ahora - movimiento >= velocidad()) {
 
                     juego.moverSerpiente();
 
+                    if(juego.isSinParedes()){
+                        juego.reaparecerAlOtroLado();
+                    }
                     juego.verificarPartida();
 
                     dibujarJuego();

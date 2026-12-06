@@ -60,7 +60,6 @@ public class GameOverController {
 
     @FXML
     private void menuInicio() {
-        MenuInicioController.setCrearObs(false);
         btnMenu.getScene().getWindow().hide();
         Ventana.abrir("menuInicio", "Menú Principal", btnMenu.getScene().getWindow());
     }

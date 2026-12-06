@@ -8,10 +8,10 @@ import javafx.stage.Window;
 
 public class Ventana {
 
-    private Ventana(){
+    private Ventana() {
     }
 
-    public static void abrir(String ruta, String titulo, Window window){
+    public static void abrir(String ruta, String titulo, Window window) {
         try {
             FXMLLoader loader = new FXMLLoader(Ventana.class.getResource("/view/" + ruta.trim() + ".fxml"));
             Scene scene = new Scene(loader.load());
@@ -23,8 +23,8 @@ public class Ventana {
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {
-            e.printStackTrace();  
+            e.printStackTrace();
         }
     }
-    
+
 }

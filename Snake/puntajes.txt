@@ -1,6 +1,5 @@
-Fecha		Hora	Nombre	Puntos	Dificultad
-2026-12-06	12:36	Jeanca	108	    Normal
-2026-12-05	01:06	Jeanca	 73	    Dificil
-2026-12-05	01:09	Jeanca	 70	    Normal
-2026-12-06	02:35	Jean	69	Normal
-2026-12-02	10:24	Pablito	 68	    Dificil
+FECHA		HORA		NOMBRE		PUNTOS		DIFICULTAD
+2026-12-07		09:54		Jean		65		Dificil
+2026-12-07		09:45		Jeanca		27		Dificil
+2026-12-07		09:48		Lionel Messi		22		Dificil
+2026-12-07		09:47		Ambar		17		Dificil

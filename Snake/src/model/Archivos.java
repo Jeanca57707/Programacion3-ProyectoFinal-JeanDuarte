@@ -20,10 +20,10 @@ public class Archivos {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO))) {
 
-            bw.write("Fecha\t\tHora\tNombre\tPuntos\tDificultad");
+            bw.write("FECHA\t\tHORA\t\tNOMBRE\t\tPUNTOS\t\tDIFICULTAD");
             bw.newLine();
-            
-            for (String s : listaTemporal) {
+
+            for (String s : listaTemporal) { 
                 bw.write(s);
                 bw.newLine();
             }
@@ -61,8 +61,8 @@ public class Archivos {
 
         copia.sort((p1, p2) -> {
 
-            int puntos1 = Integer.parseInt(p1.split("\t")[3].trim());
-            int puntos2 = Integer.parseInt(p2.split("\t")[3].trim());
+            int puntos1 = Integer.parseInt(p1.split("\t\t")[3].trim());
+            int puntos2 = Integer.parseInt(p2.split("\t\t")[3].trim());
 
             return Integer.compare(puntos2, puntos1);
         });

@@ -52,8 +52,8 @@ public class GameOverController {
 
     private void guardar() {
         String puntaje = String.valueOf(juego.getPuntaje());
-        String aGuardar = fecha + "\t" + horaFormateada + "\t" + MenuInicioController.nombreJugador() + "\t" + puntaje
-                + "\t" + MenuInicioController.getDificultad();
+        String aGuardar = fecha + "\t\t" + horaFormateada + "\t\t" + MenuInicioController.nombreJugador() + "\t\t" + puntaje
+                + "\t\t" + MenuInicioController.getDificultad();
         Datos.puntajes().add(aGuardar);
         Archivos.guardar();
     }

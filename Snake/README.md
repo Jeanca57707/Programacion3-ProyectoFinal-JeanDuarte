@@ -1,4 +1,4 @@
-## Juego de la Serpiente (Snake)
+# Juego de la Serpiente (Snake)
 
 El juego de la serpiente hecho en javaFX. Mientras vas comiendo las frutas que aparecen en el tablero, la serpiente aumentarará su tamaño e ira ocupando más espacio. Ten cuidado chocar con los bordes o con el cuerpo de la propia serpiente, porque podrías perder la partida.
 
@@ -6,7 +6,7 @@ El juego de la serpiente hecho en javaFX. Mientras vas comiendo las frutas que a
 
 Empiezas el juego con una serpiente pequeña, aparecerá una fruta de forma aleatoria por el mapa el objetivo es comer la fruta. Cuando comas una fruta, la serpiente aumentará de tamaño y se generará otra fruta aleatoria, así hasta que el jugador choque contre una de los bordes del tablero o que la cabeza de la serpiente choque con su propio cuerpo.
 
-# Cosas a tener en cuenta
+## Cosas a tener en cuenta
 -La serpiente no puede girar a 180° grados
 
 -Las frutas se generan en un lugar totalmente aleatorio, pero nunca aparecerán encima del cuerpo de la serpiente
@@ -20,8 +20,11 @@ Empiezas el juego con una serpiente pequeña, aparecerá una fruta de forma alea
 El jugador puede moverse hacia arriba, abajo, derecha e izquierda con las teclas: 
 
 -`W o Flecha UP`: Arriba
+
 -`S o Flecha DOWN`: Abajo
+
 -`A o Flecha RIGHT`: Derecha
+
 -`D o Flecha LEFT`: Izquierda
 
 Puedes poner pausa al juego con la barra espaciadora `(SPACE)`, tambien puedes renaudar el juego con la misma.
@@ -52,7 +55,9 @@ Hay tres modos de juego que pueden ser activados y desactivados en la pantalla d
 Existen 3 niveles de dificultad en el juego que pueden ser seleccionados en la pantalla de inicio.
 
 -Fácil
+
 -Normal
+
 -Difícil
 
 Lo que hace cada uno es modificar la velocidad a la que se moverá la serpiente durante la partida
@@ -62,12 +67,12 @@ Lo que hace cada uno es modificar la velocidad a la que se moverá la serpiente 
 En el menú puedes cambiar el color de la serpiente por los colores que se le ofrecen en el juego
 
 
-## Datos del estudiante
+# Datos del estudiante
 
-# Nombre
+## Nombre
 Jean Carlos Duarte Inoa
 
-# Matrícula
+## Matrícula
 1000-4342
 
 ## Técnologías usadas
